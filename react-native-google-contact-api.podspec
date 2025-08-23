@@ -18,9 +18,15 @@ Pod::Spec.new do |s|
 
   # --- Google & Auth dependencies ---
   s.dependency "GoogleSignIn", "~> 6.2"
-  s.dependency "AppAuth", "~> 1.7"                # stable Obj-C version
-  s.dependency "GTMSessionFetcher/Core", "~> 1.7" # stable Obj-C version
-  s.dependency "GTMAppAuth", "<= 1.3.1"           # ✅ pin to last Obj-C release
+  s.dependency "AppAuth", "~> 1.7"
+  s.dependency "GTMSessionFetcher/Core", "~> 1.7"
+  s.dependency "GTMAppAuth", "~> 2.0"  # Updated to stable version
+
+  # Add header search paths
+  s.pod_target_xcconfig = {
+    "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/GTMAppAuth\" \"$(PODS_ROOT)/GTMSessionFetcher\" \"$(PODS_ROOT)/AppAuth\"",
+    "OTHER_CFLAGS" => "-DHAVE_GTMAPPAUTH"
+  }
 
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(s)
@@ -30,7 +36,7 @@ Pod::Spec.new do |s|
     if ENV['RCT_NEW_ARCH_ENABLED'] == '1' then
       s.compiler_flags = folly_compiler_flags + " -DRCT_NEW_ARCH_ENABLED=1"
       s.pod_target_xcconfig    = {
-        "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/boost\"",
+        "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/boost\" \"$(PODS_ROOT)/GTMAppAuth\" \"$(PODS_ROOT)/GTMSessionFetcher\"",
         "OTHER_CPLUSPLUSFLAGS" => "-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1",
         "CLANG_CXX_LANGUAGE_STANDARD" => "c++17"
       }
