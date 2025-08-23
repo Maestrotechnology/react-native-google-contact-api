@@ -12,15 +12,15 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => "11.0" }
-  s.source       = { :git => "https://github.com/vasanthvel7/react-native-google-contact-api.git", :tag => "#{s.version}" }
+  s.source       = { :git => "https://github.com/Maestrotechnology/react-native-google-contact-api.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm}"
 
   # --- Google & Auth dependencies ---
-  s.dependency "GoogleSignIn", "~> 6.2"            # update if possible
-  s.dependency "AppAuth", ">= 1.7.6"
-  s.dependency "GTMSessionFetcher/Core", "~> 3.1"  # ✅ add this
-  s.dependency "GTMAppAuth", ">= 4.1.1", "< 5.0"
+  s.dependency "GoogleSignIn", "~> 6.2"
+  s.dependency "AppAuth", "~> 1.7"                # stable Obj-C version
+  s.dependency "GTMSessionFetcher/Core", "~> 1.7" # stable Obj-C version
+  s.dependency "GTMAppAuth", "<= 1.3.1"           # ✅ pin to last Obj-C release
 
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(s)
