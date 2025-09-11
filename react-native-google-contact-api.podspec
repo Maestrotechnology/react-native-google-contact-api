@@ -20,9 +20,7 @@ Pod::Spec.new do |s|
 s.dependency "GoogleSignIn", "~> 8.0"                # any 8.x
 s.dependency "AppAuth", "~> 1.7"                     # any 1.7.x
 s.dependency "GTMSessionFetcher/Core", "~> 3.0"      # any 3.x
-# s.dependency "GTMAppAuth", ">= 4.1.1", "< 5.0"       # match RNGoogleSignin
-s.dependency 'GTMAppAuth', '~> 5.0.0'
-
+s.dependency "GTMAppAuth", ">= 4.1.1", "< 5.0"       # match RNGoogleSignin
 
 
   # Enable modules and fix header search paths
