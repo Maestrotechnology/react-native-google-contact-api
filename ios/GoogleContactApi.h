@@ -1,7 +1,6 @@
 #import <AppAuth/AppAuth.h>
 #import <GTMSessionFetcher/GTMSessionFetcher.h>
-// #import <GTMAppAuth/GTMAppAuth.h>
-#import "GTMAppAuth.h"
+#import <GTMAppAuth/GTMAppAuth.h>
 
 #ifdef RCT_NEW_ARCH_ENABLED
 #import "RNGoogleContactApiSpec.h"

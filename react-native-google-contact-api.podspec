@@ -45,12 +45,13 @@ s.dependency "GTMAppAuth", ">= 4.1.1", "< 5.0"       # match RNGoogleSignin
       #   "CLANG_ENABLE_MODULES" => "YES",
       #   "DEFINES_MODULE" => "YES"
       # }
-      s.pod_target_xcconfig = {
-  "HEADER_SEARCH_PATHS" => "\"$(PODS_ROOT)/Headers/Public/GTMAppAuth\" \"$(PODS_ROOT)/Headers/Public/GTMSessionFetcher\" \"$(PODS_ROOT)/Headers/Public/AppAuth\" \"$(PODS_TARGET_SRCROOT)\" \"$(PODS_TARGET_SRCROOT)/ios\"",
-  "CLANG_ENABLE_MODULES" => "YES",
-  "CLANG_ENABLE_OBJC_WEAK" => "YES",
-  "DEFINES_MODULE" => "YES"
-}
+  s.pod_target_xcconfig = {
+    "OTHER_CPLUSPLUSFLAGS" => "-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1",
+    "CLANG_CXX_LANGUAGE_STANDARD" => "c++17",
+    "CLANG_ENABLE_MODULES" => "YES",
+    "CLANG_ENABLE_OBJC_WEAK" => "YES",
+    "DEFINES_MODULE" => "YES"
+  }
       s.dependency "React-Codegen"
       s.dependency "RCT-Folly"
       s.dependency "RCTRequired"
